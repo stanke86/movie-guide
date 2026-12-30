@@ -4,10 +4,9 @@ Svajpuj filmove kao na Tinderu. Aplikacija uči šta voliš i predlaže šta da 
 
 ## Pokretanje
 
-Nema instalacije ni servera. Na GitHub-u: **Code → Download ZIP**, raspakuj i otvori `index.html` u pregledaču.
+**Otvori: https://stanke86.github.io/movie-guide/** (radi i na telefonu)
 
-Za telefon je najlakši GitHub Pages: **Settings → Pages → Deploy from a branch**, izaberi granu i `/ (root)`.
-Za privatan repo Pages traži plaćeni GitHub plan; na besplatnom repo mora da bude javan.
+Može i lokalno: **Code → Download ZIP**, raspakuj i otvori `index.html`. Nema instalacije ni servera.
 
 ## Kako se koristi
 
