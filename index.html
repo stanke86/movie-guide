@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110f">
+  <meta name="referrer" content="no-referrer">
+  <title>Šta gledamo?</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Šta gledamo<span>?</span></h1>
+    <button class="chip" id="open-filters" type="button">Filteri</button>
+    <button class="icon-btn" id="open-settings" type="button" aria-label="Podešavanja">⚙</button>
+  </header>
+
+  <main>
+    <section id="view-swipe" class="view">
+      <div id="deck" class="deck"></div>
+      <div class="actions">
+        <button class="act small" id="btn-undo" type="button" title="Vrati (Backspace)" aria-label="Vrati prethodni film">↺</button>
+        <button class="act nope" id="btn-nope" type="button" title="Ne zanima me (←)" aria-label="Ne zanima me">✕</button>
+        <button class="act loved" id="btn-loved" type="button" title="Gledao/la sam i sviđa mi se (↑)" aria-label="Već gledano i sviđa mi se">★</button>
+        <button class="act like" id="btn-like" type="button" title="Hoću da gledam (→)" aria-label="Hoću da gledam">♥</button>
+        <button class="act small" id="btn-skip" type="button" title="Ne znam (↓)" aria-label="Ne znam, preskoči">?</button>
+      </div>
+      <p class="hint" id="hint"></p>
+    </section>
+    <section id="view-foryou" class="view" hidden></section>
+    <section id="view-list" class="view" hidden></section>
+    <section id="view-taste" class="view" hidden></section>
+  </main>
+
+  <nav class="tabs" aria-label="Glavni meni">
+    <button type="button" data-view="swipe">Svajpuj</button>
+    <button type="button" data-view="foryou">Za tebe</button>
+    <button type="button" data-view="list">Moja lista</button>
+    <button type="button" data-view="taste">Moj ukus</button>
+  </nav>
+
+  <dialog id="dlg-filters">
+    <form method="dialog" id="form-filters">
+      <h2>Filteri</h2>
+      <label>Pretraga <input name="query" type="search" placeholder="Naslov, glumac, reditelj…" autocomplete="off"></label>
+      <p class="note" id="query-note"></p>
+      <label>Žanr <select name="genre"></select></label>
+      <div class="row">
+        <label>Od godine <input name="from" type="number" inputmode="numeric" min="1900" max="2100" placeholder="1970"></label>
+        <label>Do godine <input name="to" type="number" inputmode="numeric" min="1900" max="2100" placeholder="danas"></label>
+      </div>
+      <label>Najmanja ocena
+        <select name="minRating">
+          <option value="">Bilo koja</option><option>6</option><option>6.5</option>
+          <option>7</option><option>7.5</option><option>8</option>
+        </select>
+      </label>
+      <div class="row">
+        <button type="button" class="btn ghost" id="clear-filters">Obriši filtere</button>
+        <button type="submit" class="btn">Primeni</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-settings">
+    <form method="dialog" id="form-settings">
+      <h2>Podešavanja</h2>
+      <p class="note">Aplikacija radi i bez ključeva, sa ugrađenim katalogom do 2023. Ključevi su besplatni i ostaju samo u ovom pregledaču.</p>
+      <label>TMDB ključ <input name="tmdb" type="password" autocomplete="off" spellcheck="false"></label>
+      <p class="note">Najnoviji filmovi, bolji posteri i preciznije preporuke. <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Uzmi ključ</a></p>
+      <label>OMDb ključ <input name="omdb" type="password" autocomplete="off" spellcheck="false"></label>
+      <p class="note">Sveže IMDb i Rotten Tomatoes ocene. <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">Uzmi ključ</a></p>
+      <button type="submit" class="btn">Sačuvaj</button>
+      <hr>
+      <div class="row">
+        <button type="button" class="btn ghost" id="export">Izvezi podatke</button>
+        <button type="button" class="btn ghost" id="import">Uvezi podatke</button>
+      </div>
+      <button type="button" class="btn ghost danger" id="reset">Obriši sve moje svajpove</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <p class="note">This product uses the TMDB API but is not endorsed or certified by TMDB. Ugrađeni katalog: Wikipedia i vega-datasets (ocene iz oko 2010).</p>
+      <button type="button" class="btn ghost" data-close>Zatvori</button>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-movie"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/movies.js"></script>
+  <script src="js/recommender.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
